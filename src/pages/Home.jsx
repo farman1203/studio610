@@ -177,8 +177,8 @@ const groups = [
   {
     label: 'Services', items: [
       { t: 'Digital marketing', d: 'Strategic campaigns that drive traffic, engagement and growth.', img: 'other-digital' },
-      { t: 'Performance marketing', d: 'Data-driven advertising that delivers real results.', img: 'aeriq-car' },
-      { t: 'Influencer marketing', d: 'The right creators and partnerships to put your brand in front of the right audience.', img: 'aeriq-desert' },
+      { t: 'Performance marketing', d: 'Data-driven advertising that delivers real results.', img: 'other-performace' },
+      { t: 'Influencer marketing', d: 'The right creators and partnerships to put your brand in front of the right audience.', img: 'other-social_media' },
       { t: 'Website & SEO', d: 'Optimised websites and SEO strategies that increase visibility and leads.', img: 'other-website' },
     ]
   },
