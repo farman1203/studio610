@@ -40,7 +40,7 @@
 .st-time>.mk {
     font-size: clamp(2.4rem, 6.5vw, 6.5rem);
     line-height: .95;
-    letter-spacing: -.055em;
+    letter-spacing: -.030em;
     margin-bottom: 3rem;
 }
 

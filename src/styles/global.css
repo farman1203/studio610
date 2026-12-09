@@ -1,7 +1,7 @@
 :root {
   color-scheme: dark;
-  --bg: #0a1b2f;                      /* page background */
-  --ink: #d9c9a8;                     /* text */
+  --bg: #0a1a2f;                      /* page background */
+  --ink: #fdf8e9;                     /* text */
   --mut: rgba(217, 201, 168, .68);    
   --line: rgba(217, 201, 168, .18); 
   --line-strong: rgba(217, 201, 168, .4);

@@ -6,7 +6,8 @@ export const site = {
   description: 'Studio610 is a creative marketing agency that helps brands grow, connect and stand out in the digital world.',
   email: 'studio610.co@gmail.com',
   phone: '+91 98255 07440',
-  instagram: 'https://www.instagram.com/studio610.co/',
+  instagram: 'https://www.instagram.com/studio610_company',
+  linkedin: 'https://linkedin.com/companysstudio-610',
   address: ['Ahmedabad, India'],
   year: 2026,
 }

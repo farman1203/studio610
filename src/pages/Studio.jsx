@@ -32,11 +32,17 @@ export default function Studio() {
         <span className="lbl rv">Studio</span>
         <Split text="Marketing with impact." as="h1" className="pg-h" />
       </section>
+
       <section className="st-hero wipe" data-zoom><Img {...pic('other-7')} pos="50% 50%" eager /></section>
-      <section className="st-intro wrap"><ScrubText as="h2" parts={intro} className="stmt-t" /></section>
+
+      <section className="st-intro wrap">
+        <ScrubText as="h2" parts={intro} className="stmt-t" />
+      </section>
+
       <section className="st-vals wrap">
         {values.map(([t, d], i) => <div className="rv" key={t}><span>{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></div>)}
       </section>
+
       <section className="st-team wrap">
         <Split text="The people" />
         <ul className="tg">
@@ -44,6 +50,7 @@ export default function Studio() {
         </ul>
         <p className="rv st-join">Want to join the team? <a className="ul-link" href={`mailto:${site.email}`}>{site.email}</a></p>
       </section>
+      
       <section className="st-time wrap">
         <Split text="How we work" />
         <ol>{steps.map(([n, t, d]) => <li className="rv" key={n}><b>{n}</b><div><h3>{t}</h3><p>{d}</p></div></li>)}</ol>

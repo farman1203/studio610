@@ -21,7 +21,10 @@ export default function Footer() {
           <div><h4>Contact</h4><a className="ul-link" href={`mailto:${site.email}`}>{site.email}</a><p>{site.phone}</p></div>
           <div><h4>Studio</h4><p>{site.address.map((l, i) => <Fragment key={i}>{i > 0 && <br />}{l}</Fragment>)}</p></div>
           <div><h4>Index</h4><Link className="ul-link" to="/project">Projects</Link><Link className="ul-link" to="/studio">Studio</Link><Link className="ul-link" to="/contact">Contact</Link></div>
-          <div><h4>Elsewhere</h4><a className="ul-link" href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></div>
+          <div><h4>Elsewhere</h4>
+            <a className="ul-link" href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a className="ul-link" href={site.instagram} target="_blank" rel="noopener noreferrer">Linkedin</a>
+          </div>
         </div>
       </div>
       <div className="ftr-word" aria-hidden="true">{[...site.name].map((ch, k) => <i key={k}>{ch}</i>)}</div>
