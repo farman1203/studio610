@@ -8,19 +8,10 @@ import Arrow from '../components/Arrow'
 import { site } from '../data/site'
 import '../styles/contact.css'
 
-const budgets = [
-  'Not sure yet',
-  'Under ₹50k',
-  '₹50k – ₹2L',
-  '₹2L – ₹5L',
-  '₹5L+'
-]
-
 const init = {
   name: '',
   email: '',
   company: '',
-  budget: budgets[0],
   msg: ''
 }
 
@@ -85,7 +76,6 @@ export default function Contact() {
           name: v.name,
           email: v.email,
           company: v.company || 'Not provided',
-          budget: v.budget,
           message: v.msg
         },
         {
@@ -209,25 +199,10 @@ export default function Contact() {
               })}
 
               <label className="fld">
-                Budget
-
-                <select
-                  value={v.budget}
-                  onChange={set('budget')}
-                >
-                  {budgets.map(b => (
-                    <option key={b} value={b}>
-                      {b}
-                    </option>
-                  ))}
-                </select>
-              </label>
-
-              <label className="fld">
                 Tell us about the project *
 
                 <textarea
-                  rows="5"
+                  rows="3"
                   value={v.msg}
                   onChange={set('msg')}
                   aria-invalid={!!err.msg}
