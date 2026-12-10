@@ -44,6 +44,7 @@ export const files = {
   'other-5': ['other/5.jpg'],
   'other-6': ['other/6.jpg'],
   'other-7': ['other/7.jpg'],
+  'other-studiologo': ['other/studio610_logo.jpg'],
   'other-digital': ['other/digital.jpg'],
   'other-website': ['other/website.jpg'],
   'other-performace': ['other/performance.jpg'],
