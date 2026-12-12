@@ -1,4 +1,4 @@
-/* WORK + PROJECT DETAIL */
+/* WORK + PROJECT DETAIL
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -84,7 +84,7 @@
 }
 
 /* clears the fixed navbar, same as other page headers */
-.pj-head {
+/* .pj-head {
   padding-top: clamp(8rem, 16vw, 12rem);
 }
 
@@ -110,10 +110,10 @@
 
 .pj-meta dd {
   margin-top: .3rem;
-}
+} */
 
 /* client name with its small logo */
-.pj-client {
+/* .pj-client {
   display: flex;
   align-items: center;
   gap: .7rem;
@@ -197,10 +197,10 @@
   overflow: hidden;
   background: var(--box);
   border-radius: 4px;
-}
+} */
 
 /* a lone last photo (odd count) spans the full width */
-.pj-gal>div:last-child:nth-child(odd) {
+/* .pj-gal>div:last-child:nth-child(odd) {
   grid-column: 1 / -1;
   aspect-ratio: 16/9;
 }
@@ -274,4 +274,4 @@
   .pj-gal {
     grid-template-columns: 1fr;
   }
-}
+} */ 

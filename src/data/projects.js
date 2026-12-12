@@ -42,7 +42,7 @@ export const projects = [
   },
   {
     slug: 'kulcha-lal-parantha-das', cat: 'Food & Beverage', title: 'Kulcha Lal Parantha Das', type: 'Restaurant shoots & content', year: '2026', place: '',
-    cover: 'klpd-3', pos: '50% 50%',
+    cover: 'klpd-3', logo:"klpd.jpg", pos: '50% 50%',
     instagram: 'https://www.instagram.com/kulchalalparanthadas/',
     gallery: ['klpd-1', 'klpd-2', 'klpd-3'],
     intro: 'Shoot-day coverage and food content for a parantha and kulcha restaurant brand.',
@@ -57,7 +57,7 @@ export const projects = [
     slug: 'nandos-india', cat: 'Food & Beverage', title: 'Nando’s India', type: 'Restaurant shoot', year: '2026', place: '',
     cover: 'nandos-1', pos: '50% 50%',
     instagram: 'https://www.instagram.com/nandos.ind/',
-     gallery: ['nandos-logo', 'nandos-2', 'nandos-3'],
+    gallery: ['nandos-logo', 'nandos-2', 'nandos-3'],
     intro: 'An on-location content shoot for Nando’s India, the flame-grilled peri-peri chicken restaurant.',
     notes: [
       ['The brand', 'Nando’s serves flame-grilled peri-peri chicken, and Nando’s India brings the brand to restaurants here.'],
@@ -65,5 +65,73 @@ export const projects = [
       ['Where it ran', 'Instagram — stories and posts.'],
     ],
     services: ['Content creation', 'Photography & video', 'Social media'],
+  },
+  {
+    slug: '⁠Baroque Interiors', cat: 'Interior designer', title: '⁠Baroque Interiors',
+    sticker: 'baroque_logo.jpg',
+  },
+  {
+    slug: 'Bushra Developers', cat: 'Real Estate', title: 'Bushra Developers',
+    sticker: 'bushra_logo.jpg',
+  },
+  {
+    slug: 'MY Tailors', cat: 'Clothing', title: 'MY Tailors',
+    sticker: 'mytailor_logo.jpg',
+  },
+  {
+    slug: 'House Of Namah', cat: 'Clothing', title: 'House Of Namah',
+    sticker: 'houseofn_logo.jpg',
+  },
+  {
+    slug: '⁠Juicebro', cat: 'Clothing', title: '⁠Juicebro',
+    sticker: 'juicebro.jpg',
+  },
+  {
+    slug: 'Kothi 103', cat: 'Food & Beverage', title: 'Kothi 103',
+    sticker: 'kothi103_logo.jpg',
+  },
+  {
+    slug: 'Sambar Cafe', cat: 'Food & Beverage', title: 'Sambar Cafe',
+    sticker: 'sambar.jpg',
+  },
+  {
+    slug: '⁠Toritos', cat: 'Food & Beverage', title: '⁠Toritos',
+    sticker: 'toritos.jpg',
+  },
+  {
+    slug: '⁠Burgerito', cat: 'Food & Beverage', title: '⁠Burgerito',
+    sticker: 'burgerito.jpg',
+  },
+  {
+    slug: '⁠La Milano Pizzeria', cat: 'Food & Beverage', title: '⁠La Milano Pizzeria',
+    sticker: 'laminalo.jpg',
+  },
+  {
+    slug: '⁠Burger Empire', cat: 'Food & Beverage', title: '⁠Burger Empire',
+    sticker: 'burgerimpire.jpg',
+  },
+  {
+    slug: 'London Yard Pizza', cat: 'Food & Beverage', title: 'London Yard Pizza',
+    sticker: 'london.jpg',
+  },
+  {
+    slug: '⁠EAT Gujarat', cat: 'Food & Beverage', title: '⁠EAT Gujarat',
+    sticker: 'eatgujarat.jpg',
+  },
+  {
+    slug: '⁠⁠The Qualia Udaipur', cat: 'Lifestyle', title: '⁠The Qualia Udaipur',
+    sticker: 'qualiya.jpg',
+  },
+   {
+    slug: '522 Dining', cat: 'Food & Beverage', title: '522 Dining',
+    sticker: '522.jpg',
+  },
+   {
+    slug: 'The Barnyard Co.⁠', cat: 'Food & Beverage', title: 'The Barnyard Co.⁠',
+    sticker: 'barnyard.jpg',
+  },
+   {
+    slug: 'Iqbal Hotel⁠', cat: 'Food & Beverage', title: 'Iqbal Hotel⁠',
+    sticker: 'iqbal.jpg',
   },
 ]

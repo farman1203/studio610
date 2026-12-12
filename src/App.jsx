@@ -7,7 +7,7 @@ import Cursor from './components/Cursor'
 import PageTransition from './components/PageTransition'
 import Home from './pages/Home'
 import Work from './pages/Work'
-import Project from './pages/Project'
+// import Project from './pages/Project'
 import Studio from './pages/Studio'
 import Contact from './pages/Contact'
 import NotFound from './pages/NotFound'
@@ -31,7 +31,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/project" element={<Work />} />
-          <Route path="/project/:slug" element={<Project />} />
+          {/* <Route path="/project/:slug" element={<Project />} /> */}
           <Route path="/studio" element={<Studio />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />

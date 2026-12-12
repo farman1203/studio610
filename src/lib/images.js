@@ -49,6 +49,13 @@ export const files = {
   'other-website': ['other/website.jpg'],
   'other-performace': ['other/performance.jpg'],
   'other-social_media': ['other/social_media.jpg'],
+
+  // project logo
+  'other-522': ['other/522.jpg'],
+  'other-barnyard': ['other/barnyard.jpg'],
+
+
+
   'library-cover': ['library-cover.3gaa3hyg9nfqb.webp', 'Two pale brick volumes against a clear sky'],
   'studio-drafting': ['studio-drafting.319dm00xsef3y.webp', 'An architect drawing at a timber desk under a lamp'],
   'studio-model-desk': ['studio-model-desk.2b_iz3y4ca4v1.webp', 'Architect working on a white model at a desk covered in tools'],
