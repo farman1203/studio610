@@ -1,5 +1,5 @@
 // HOME PAGE — every section lives in this one file (styles: ../styles/home.css)
-import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { gsap, ScrollTrigger, getLenis, reduceMotion } from '../lib/scroll'
 import { useReveals } from '../lib/reveal'
@@ -10,7 +10,8 @@ import Img from '../components/Img'
 import Arrow from '../components/Arrow'
 import Counter from '../components/Counter'
 import Magnetic from '../components/Magnetic'
-import { projects } from '../data/projects'
+import Logo from '../components/Logo'
+import { marqueeRows, LIGHT_LOGOS } from '../data/logoItems'
 import { site } from '../data/site'
 import '../styles/home.css'
 import '../styles/hero-video.css'
@@ -245,87 +246,41 @@ function Services() {
   )
 }
 
-/* ═════════ 4. SELECTED WORK — full-screen slider ═════════ */
-const HIDDEN = 'inset(0% 0% 0% 100%)', SHOWN = 'inset(0% 0% 0% 0%)'
-
-function WorkSlider() {
-  const N = projects.length
-  const [i, setI] = useState(0)
-  const [paused, setPaused] = useState(false)
+/* ═════════ 4. MARQUEE PROJECTS  ═════════ */
+function Marquee() {
   const root = useRef(null)
-  const slides = useRef([])
-  const bar = useRef(null)
-  const cur = useRef(0)
-  const tw = useRef(null)
-  const pausedRef = useRef(false)
-  const busy = useRef(false) // ignore clicks while a wipe is running, so slides never get stuck half-revealed
+  const glow = useRef(null)
 
-  const go = useCallback(n => {
-    n = (n + N) % N
-    if (n === cur.current || busy.current) return
-    busy.current = true
-    const out = slides.current[cur.current], inn = slides.current[n]
-    slides.current.forEach(s => { if (s !== out && s !== inn) gsap.set(s, { clipPath: HIDDEN, zIndex: 1 }) })
-    gsap.set(out, { clipPath: SHOWN, zIndex: 2 })
-    gsap.set(inn, { clipPath: HIDDEN, zIndex: 3 })
-    gsap.to(inn, { clipPath: SHOWN, duration: 1.1, ease: 'power4.inOut', onComplete: () => { gsap.set(out, { clipPath: HIDDEN, zIndex: 1 }); busy.current = false } })
-    const im = inn.querySelector('img')
-    if (im) gsap.fromTo(im, { scale: 1.3 }, { scale: 1, duration: 1.8, ease: 'power3.out' })
-    cur.current = n
-    setI(n)
-  }, [N])
 
+  // category labels and logos fade up one after another when the section scrolls into view
   useLayoutEffect(() => {
-    slides.current.forEach((s, k) => gsap.set(s, { clipPath: k === 0 ? SHOWN : HIDDEN, zIndex: k === 0 ? 2 : 1 }))
+    if (reduceMotion()) return
+    const ctx = gsap.context(() => {
+      const st = { trigger: root.current, start: 'top 70%', once: true }
+      gsap.from('.mq-label', { opacity: 0, x: -14, duration: 0.8, ease: 'power3.out', stagger: 0.1, clearProps: 'transform,opacity', scrollTrigger: st })
+      gsap.from('.lg-logo', { opacity: 0, y: 22, duration: 0.8, ease: 'power3.out', stagger: 0.035, clearProps: 'transform,opacity', scrollTrigger: st })
+    }, root)
+    return () => ctx.revert()
   }, [])
 
-  // autoplay: a progress bar that, when full, moves to the next slide
-  useEffect(() => {
-    if (tw.current) tw.current.kill()
-    tw.current = gsap.fromTo(bar.current, { scaleX: 0 }, { scaleX: 1, duration: 6, ease: 'none', onComplete: () => go(cur.current + 1) })
-    tw.current.paused(pausedRef.current)
-    return () => { if (tw.current) tw.current.kill() }
-  }, [i, go])
-
-  useEffect(() => {
-    const t = gsap.fromTo(root.current.querySelectorAll('.sl-info > *'), { y: 30, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08, duration: 0.9, ease: 'power3.out' })
-    return () => t.kill()
-  }, [i])
-
-  const toggle = () => { pausedRef.current = !pausedRef.current; setPaused(pausedRef.current); if (tw.current) tw.current.paused(pausedRef.current) }
-  const p = projects[i]
   return (
-    <section className="work" id="work">
-      <div className="work-head wrap">
-        <Split text="Selected work" />
-        <Link className="ul-link rv" to="/project">All {N} projects <Arrow /></Link>
-      </div>
-      <div className="slider" ref={root}>
-        {projects.map((q, k) => (
-          <div className="slide" key={q.slug} ref={el => { slides.current[k] = el }}>
-            <Img {...pic(q.cover, `${q.title} — project image`)} pos={q.pos} eager />
-          </div>
-        ))}
-        <div className="sl-shade" />
-        <Link className="sl-hit" to={`/project/${p.slug}`} data-cursor="View" aria-label={`View project: ${p.title}`} />
-        <div className="sl-ui">
-          <div className="sl-count">{pad(i + 1)} / {pad(N)}</div>
-          <div className="sl-bottom">
-            <div className="sl-info">
-              <h3>{p.title}</h3>
-              <p>{[p.place, p.year].filter(Boolean).join(', ')} · {p.type}</p>
-              <Link className="ul-link" to={`/project/${p.slug}`}>See work <Arrow /></Link>
-            </div>
-            <div className="sl-ctrl">
-              <button onClick={toggle} aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}>{paused ? 'Play' : 'Pause'}</button>
-              {[1, 2].slice(0, N - 1).map(o => {
-                const q = projects[(i + o) % N]
-                return <button key={o} className="sl-thumb" onClick={() => go(i + o)} aria-label={`Show ${q.title}`}><Img {...pic(q.cover, '')} pos={q.pos} eager /></button>
-              })}
-            </div>
-          </div>
+    <section className={`mq ${LIGHT_LOGOS ? 'mq-light' : ''}`} id="work" ref={root}>
+      <div className="mq-glow" ref={glow} aria-hidden="true" />
+      <div className="mq-in wrap">
+        <div className="mq-head">
+          <Split text="Marquee Projects" className="mq-h" />
+          <Link className="mq-btn rv" to="/project" data-cursor="Go">View all projects</Link>
         </div>
-        <div className="sl-bar"><i ref={bar} /></div>
+        <div className="mq-list">
+          {marqueeRows.map(r => (
+            <div className="mq-row" key={r.cat}>
+              <h3 className="mq-label">{r.cat}</h3>
+              <div className="mq-logos">
+                {r.logos.map(item => <Logo key={item.key} item={item} />)}
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   )
@@ -435,7 +390,7 @@ export default function Home() {
       <Hero />
       <Statement />
       <Services />
-      <WorkSlider />
+      <Marquee />
       <Process />
       <Stats />
       <Life />

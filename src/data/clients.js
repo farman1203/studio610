@@ -2,7 +2,8 @@
 // Add more like:  { cat: 'Food & Beverage', names: ['Brand one', 'Brand two'] }
 // The whole section hides itself if this list is empty.
 export const trustedBy = [
-  { cat: 'Lifestyle', names: ['Oud Vibes'] },
+  { cat: 'Lifestyle', names: ['Oud Vibes','aeriq'], },
+  { cat: 'Food & Beverage', names: ['labanista'] },
 ]
 
 // Extra logos for the "Our projects" section that have NO project page (not clickable).

@@ -224,151 +224,177 @@
 }
 
 /* the photo settles from slightly zoomed-in each time its tab opens */
-.sg-img .img {
-  transform: scale(1.18);
-  transition: opacity .8s, transform 1.6s var(--ease);
-}
-
-.sg-img.on .img {
-  transform: scale(1);
-}
-
-/* selected work slider */
-.work {
-  background: var(--deep);
-  color: var(--ink);
-  padding-top: clamp(4rem, 8vw, 7rem);
-}
-
-.work-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 2rem;
-  margin-bottom: 2.5rem;
-}
-
-.work-head h2 {
-  font-size: clamp(2.4rem, 6.5vw, 6.5rem);
-  line-height: .95;
-  letter-spacing: -.055em;
-}
-
-.slider {
+/* HOME — "Marquee Projects" logo wall (replaces the old full-screen slider) */
+.mq {
+  --lg-ink: var(--ink);
+  --lg-line: var(--line);
+  --lg-line-strong: var(--line-strong);
+  --lg-on: var(--bg);
   position: relative;
-  height: min(92svh, 980px);
-  min-height: 520px;
-  overflow: hidden;
-  background: var(--deep);
+  overflow: clip;
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+  color: var(--lg-ink);
 }
 
-.slide {
-  position: absolute;
-  inset: 0;
+/* optional light version (set LIGHT_LOGOS = true in data/logoItems.js) */
+.mq-light {
+  --paper: #f4f0e6;
+  --lg-ink: #0e0e0e;
+  --lg-line: rgba(14, 14, 14, .14);
+  --lg-line-strong: rgba(14, 14, 14, .3);
+  --lg-on: var(--paper);
+  background: var(--paper);
 }
 
-.sl-shade {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  background: linear-gradient(to top, color-mix(in srgb, var(--deep) 85%, transparent), transparent 55%);
-  pointer-events: none;
-}
-
-.sl-hit {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-}
-
-.sl-ui {
-  position: absolute;
-  inset: 0;
-  z-index: 6;
-  padding: 1.5rem var(--pad) 2.5rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  pointer-events: none;
-}
-
-.sl-count {
-  font: 500 1rem var(--fh);
-  font-variant-numeric: tabular-nums;
-}
-
-.sl-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 2rem;
-  flex-wrap: wrap;
-}
-
-.sl-info h3 {
-  font-size: clamp(2.2rem, 6vw, 6rem);
-  line-height: .85;
-  letter-spacing: -.04em;
-  margin-bottom: .4rem;
-}
-
-.sl-info p {
-  color: var(--ink);
-  margin-bottom: .8rem;
-}
-
-.sl-info .ul-link {
-  pointer-events: auto;
-}
-
-.sl-ctrl {
-  display: flex;
-  gap: .8rem;
-  align-items: center;
-  pointer-events: auto;
-}
-
-.sl-ctrl>button:first-child {
-  padding: .7rem 1.2rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  font-size: .85rem;
-  min-height: 44px;
-  transition: background .3s, color .3s;
-}
-
-.sl-ctrl>button:first-child:hover {
-  background: var(--ink);
-  color: var(--bg);
-}
-
-.sl-thumb {
-  position: relative;
-  width: 96px;
-  aspect-ratio: 3/2;
-  overflow: hidden;
-  border-radius: 4px;
-  border: 1px solid var(--line-strong);
-  background: var(--box);
-}
-
-.sl-bar {
+/* soft spotlight that follows the mouse, behind the logos */
+.mq-glow {
   position: absolute;
   left: 0;
-  right: 0;
-  bottom: 0;
-  height: 3px;
-  z-index: 7;
-  background: var(--line-strong);
+  top: 0;
+  width: clamp(380px, 34vw, 640px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--ink) 26%, transparent), transparent 72%);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform;
 }
 
-.sl-bar i {
-  display: block;
-  height: 100%;
-  background: var(--ac);
-  transform-origin: left;
-  transform: scaleX(0);
+.mq-light .mq-glow {
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--ac) 45%, transparent), transparent 72%);
 }
+
+.mq-in {
+  position: relative;
+  z-index: 1;
+}
+
+/* heading + button */
+.mq-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding-bottom: clamp(1.8rem, 3.5vw, 3rem);
+}
+
+.mq-h {
+  font: 400 clamp(2.8rem, 6.4vw, 6.4rem)/1 var(--fs);
+  letter-spacing: -.02em;
+}
+
+.mq-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 1.1rem 2.1rem;
+  border: 1px solid var(--lg-line-strong);
+  border-radius: 999px;
+  font: 500 .82rem var(--fb);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--lg-ink);
+  transition: background .35s, color .35s, border-color .35s;
+}
+
+.mq-btn:hover,
+.mq-btn:focus-visible {
+  background: var(--lg-ink);
+  border-color: var(--lg-ink);
+  color: var(--lg-on);
+}
+
+/* one row per category */
+.mq-row {
+  display: grid;
+  grid-template-columns: minmax(9rem, 19%) 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding-block: clamp(.6rem, 1.4vw, 1.2rem);
+  border-top: 1px solid var(--lg-line);
+}
+
+.mq-row:last-child {
+  border-bottom: 1px solid var(--lg-line);
+}
+
+.mq-label {
+  font: 500 .8rem/1.7 var(--fb);
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--lg-ink);
+  max-width: 11em;
+}
+
+.mq-logos {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+/* bigger than on the Projects page (these are the marquee ones) */
+.mq .lg-logo {
+  height: clamp(110px, 9vw, 156px);
+  padding: 0 1.2rem;
+}
+
+.mq .lg-logo img {
+  max-height: clamp(52px, 5vw, 84px);
+}
+
+.mq-logos:hover .lg-logo:not(:hover) {
+  opacity: .45;
+}
+
+@media (max-width: 1100px) {
+  .mq-logos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .mq-row {
+    grid-template-columns: 1fr;
+    gap: .2rem;
+    padding-top: 1.2rem;
+  }
+
+  .mq-label {
+    max-width: none;
+  }
+
+  .mq-logos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .mq-logos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mq .lg-logo {
+    height: 96px;
+    padding: 0 .6rem;
+  }
+
+  .mq-btn {
+    padding: .9rem 1.4rem;
+    font-size: .74rem;
+  }
+}
+
+/* touch screens: no spotlight, no hover dimming */
+@media (hover: none) {
+  .mq-glow {
+    display: none;
+  }
+
+  .mq-logos:hover .lg-logo:not(:hover) {
+    opacity: 1;
+  }
+}
+
 
 /* process */
 .proc {
@@ -652,9 +678,5 @@
 
   .sl-thumb {
     display: none;
-  }
-
-  .slider {
-    min-height: 560px;
   }
 }

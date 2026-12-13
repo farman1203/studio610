@@ -6,9 +6,9 @@
 
 /* headline */
 .pr-h {
-  font-size: clamp(3rem, 9.2vw, 9.5rem);
-  line-height: .95;
-  letter-spacing: -.06em;
+  font-size: clamp(3rem, 9.2vw, 8rem);
+  line-height: .90;
+  letter-spacing: -.04em;
   margin-top: 1rem;
 }
 
@@ -211,7 +211,7 @@ a.lg-logo:focus-visible {
 .pr-cta-h {
   font-size: clamp(2.6rem, 8vw, 8rem);
   line-height: .95;
-  letter-spacing: -.06em;
+  letter-spacing: -.03em;
   margin-bottom: 1rem;
 }
 

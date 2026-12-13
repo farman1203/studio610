@@ -1,56 +1,20 @@
 // PROJECTS PAGE — headline, "Our projects" logo wall (category chips + one row per category), "Trusted by", CTA
-// styles: ../styles/projects.css
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { gsap, reduceMotion } from '../lib/scroll'
 import { useReveals } from '../lib/reveal'
-import { imgUrl } from '../lib/images'
 import Split from '../components/Split'
 import Arrow from '../components/Arrow'
 import Magnetic from '../components/Magnetic'
-import { projects } from '../data/projects'
-import { trustedBy, moreLogos } from '../data/clients'
+import Logo from '../components/Logo'
+import { items, cats, marqueeItems, marqueeRows, LIGHT_LOGOS } from '../data/logoItems'
+import { trustedBy } from '../data/clients'
 import { site } from '../data/site'
 import '../styles/project.css'
 
-// true → the logo wall sits on a light "paper" panel (like the reference). Use it if your logos are dark / black.
-const LIGHT_LOGOS = false
-
 const heading = [{ words: ['Helping', 'brands'] }, { words: ['stand', 'out.'], italic: true }]
 
-/* Every logo on the wall.
-   Picture, in order of preference:
-     1. public/stickers/<slug>.webp  (.png / .svg)   — or the exact file name set as  sticker: 'x.webp'  in data/projects.js
-     2. the small `logo` of the project
-     3. the name as plain text — never a dummy logo.                                                          */
-const stickerSources = p => (p.sticker
-  ? [{ src: `/stickers/${p.sticker}`, mode: 'is-sticker' }]
-  : ['webp', 'png','jpg', 'svg'].map(ext => ({ src: `/stickers/${p.slug}.${ext}`, mode: 'is-sticker' })))
-
-const items = [
-  ...projects.map(p => ({
-    key: p.slug, cat: p.cat, name: p.title, to: `/project/${p.slug}`, marquee: p.marquee !== false,
-    sources: [...stickerSources(p), ...(p.logo ? [{ src: imgUrl(p.logo), mode: 'is-logo' }] : [])],
-  })),
-  ...moreLogos.map(l => ({
-    key: l.file, cat: l.cat, name: l.name, to: null, marquee: l.marquee !== false,
-    sources: [{ src: `/stickers/${l.file}`, mode: 'is-sticker' }],
-  })),
-]
-const cats = [...new Set(items.map(i => i.cat))]
-const MARQUEE = 'marquee'
-const marqueeItems = items.filter(i => i.marquee)
-
-function Logo({ item }) {
-  const [n, setN] = useState(0)
-  const cur = item.sources[n] // undefined once every picture failed → name as text
-  const inner = cur
-    ? <img key={cur.src} className={cur.mode} src={cur.src} alt={item.name} loading="lazy" decoding="async" onError={() => setN(n + 1)} />
-    : <span className="lg-t">{item.name}</span>
-  return item.to
-    ? <Link className="lg-logo" to={item.to} title={item.name} data-cursor="View">{inner}</Link>
-    : <span className="lg-logo" title={item.name}>{inner}</span>
-}
+const MARQUEE = 'marquee' // value of the default chip
 
 function ProjectsWall() {
   const [filter, setFilter] = useState(MARQUEE)
@@ -58,7 +22,7 @@ function ProjectsWall() {
 
   // "Marquee projects" → every category as its own row; a category chip → just that category, with all its logos
   const rows = filter === MARQUEE
-    ? cats.map(c => ({ cat: c, logos: marqueeItems.filter(i => i.cat === c) })).filter(r => r.logos.length)
+    ? marqueeRows
     : [{ cat: filter, logos: items.filter(i => i.cat === filter) }]
 
   // logos fade up one after another whenever the wall appears or the filter changes
@@ -78,11 +42,11 @@ function ProjectsWall() {
         <Split text="Our Projects" className="lg-h" />
         <div className="lg-chips rv" role="tablist" aria-label="Filter projects">
           <button role="tab" aria-selected={filter === MARQUEE} className={filter === MARQUEE ? 'on' : ''} onClick={() => setFilter(MARQUEE)}>
-            Marquee projects <sup>{marqueeItems.length}</sup>
+            Marquee projects
           </button>
           {cats.map(c => (
             <button key={c} role="tab" aria-selected={filter === c} className={filter === c ? 'on' : ''} onClick={() => setFilter(c)}>
-              {c} <sup>{items.filter(i => i.cat === c).length}</sup>
+              {c}
             </button>
           ))}
         </div>
@@ -91,7 +55,7 @@ function ProjectsWall() {
             <div className="lg-row" key={r.cat}>
               <h3 className="lg-label">{r.cat}</h3>
               <div className="lg-logos">
-                {r.logos.map(item => <Logo key={item.key} item={item} />)}
+                {r.logos.map(item => <Logo item={item} />)}
               </div>
             </div>
           ))}
