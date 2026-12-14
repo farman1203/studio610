@@ -309,7 +309,7 @@ function Process() {
 }
 
 /* ═════════ 6. STATS — "Since 2026" ═════════ */
-const stats = [[6, '', 'Brands we have worked with'], [6, '', 'Services under one roof'], [5, '', 'Content formats we produce']]
+const stats = [[26, '', 'Brands we have worked with'], [26, '', 'Services under one roof'], [25, '', 'Content formats we produce']]
 
 function Stats() {
   return (
