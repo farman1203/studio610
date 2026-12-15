@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { gsap, ScrollTrigger, getLenis } from '../lib/scroll'
 import { site } from '../data/site'
 
-const links = [['Project', '/project'], ['Studio', '/studio'], ['Contact', '/contact']]
+const links = [['Project', '/project'], ['About', '/studio'], ['Contact', '/contact']]
 
 export default function Header() {
   const [open, setOpen] = useState(false)

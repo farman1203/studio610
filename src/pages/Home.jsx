@@ -329,40 +329,40 @@ function Stats() {
 }
 
 /* ═════════ 7. LIFE — pinned horizontal gallery ═════════ */
-const life = ['other-1', 'aeriq-collab', 'other-3', 'other-4', 'other-5', 'other-6', 'other-7']
+// const life = ['other-1', 'aeriq-collab', 'other-3', 'other-4', 'other-5', 'other-6', 'other-7']
 
-function Life() {
-  const root = useRef(null)
-  const track = useRef(null)
-  useLayoutEffect(() => {
-    const mm = gsap.matchMedia()
-    mm.add('(min-width: 801px)', () => {
-      const dist = () => track.current.scrollWidth - window.innerWidth + 40
-      const slide = gsap.to(track.current, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.6, invalidateOnRefresh: true } })
-      // each photo drifts inside its frame while it travels across the screen
-      gsap.utils.toArray('.life-i').forEach(el => {
-        const im = el.querySelector('img')
-        if (!im) return
-        gsap.fromTo(im, { xPercent: -8, scale: 1.3 }, { xPercent: 8, scale: 1.3, ease: 'none', scrollTrigger: { trigger: el, containerAnimation: slide, start: 'left right', end: 'right left', scrub: true } })
-      })
-    })
-    return () => mm.revert()
-  }, [])
-  return (
-    <section className="life" ref={root}>
-      <div className="life-head wrap">
-        <Split text="Made for the feed, built for results" />
-        <div className="life-side">
-          <p className="rv lead">Reels, posts, stories and shoots — a look at what we create for the brands we work with.</p>
-          <Link className="ul-link rv" to="/studio">How we work <Arrow /></Link>
-        </div>
-      </div>
-      <div className="life-track" ref={track} data-lenis-prevent-touch>
-        {life.map((key, k) => <div className={`life-i li${k % 3}`} key={key}><Img {...pic(key)} /></div>)}
-      </div>
-    </section>
-  )
-}
+// function Life() {
+//   const root = useRef(null)
+//   const track = useRef(null)
+//   useLayoutEffect(() => {
+//     const mm = gsap.matchMedia()
+//     mm.add('(min-width: 801px)', () => {
+//       const dist = () => track.current.scrollWidth - window.innerWidth + 40
+//       const slide = gsap.to(track.current, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.6, invalidateOnRefresh: true } })
+//       // each photo drifts inside its frame while it travels across the screen
+//       gsap.utils.toArray('.life-i').forEach(el => {
+//         const im = el.querySelector('img')
+//         if (!im) return
+//         gsap.fromTo(im, { xPercent: -8, scale: 1.3 }, { xPercent: 8, scale: 1.3, ease: 'none', scrollTrigger: { trigger: el, containerAnimation: slide, start: 'left right', end: 'right left', scrub: true } })
+//       })
+//     })
+//     return () => mm.revert()
+//   }, [])
+//   return (
+//     <section className="life" ref={root}>
+//       <div className="life-head wrap">
+//         <Split text="Made for the feed, built for results" />
+//         <div className="life-side">
+//           <p className="rv lead">Reels, posts, stories and shoots — a look at what we create for the brands we work with.</p>
+//           <Link className="ul-link rv" to="/studio">How we work <Arrow /></Link>
+//         </div>
+//       </div>
+//       <div className="life-track" ref={track} data-lenis-prevent-touch>
+//         {life.map((key, k) => <div className={`life-i li${k % 3}`} key={key}><Img {...pic(key)} /></div>)}
+//       </div>
+//     </section>
+//   )
+// }
 
 /* ═════════ 8. CTA ═════════ */
 function CTA() {
@@ -393,7 +393,7 @@ export default function Home() {
       <Marquee />
       <Process />
       <Stats />
-      <Life />
+      {/* <Life /> */}
       <CTA />
     </div>
   )

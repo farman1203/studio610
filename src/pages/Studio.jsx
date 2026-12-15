@@ -15,7 +15,7 @@ const values = [
   ['Result driven', 'Strategies focused on measurable growth.'],
   ['Client focused', 'Your success is our priority.'],
 ]
-const team = [['Aaqib', 'Founder']]
+const team = [['Aaqib Hathisingwala', 'Founder']]
 const steps = [
   ['01', 'Discover', 'We learn your brand, your audience and your goals before anything is made.'],
   ['02', 'Plan', 'Strategy, content and channels, agreed together and mapped out clearly.'],
@@ -29,11 +29,11 @@ export default function Studio() {
   return (
     <div ref={root} className="page">
       <section className="pg-head wrap">
-        <span className="lbl rv">Studio</span>
+        <span className="lbl rv">About Us</span>
         <Split text="Marketing with impact." as="h1" className="pg-h" />
       </section>
 
-      <section className="st-hero wipe" data-zoom><Img {...pic('other-7')} pos="50% 50%" eager /></section>
+      <section className="st-hero wipe" data-zoom><Img {...pic('other-studiologo')}  pos="50% 50%" eager /></section>
 
       <section className="st-intro wrap">
         <ScrubText as="h2" parts={intro} className="stmt-t" />

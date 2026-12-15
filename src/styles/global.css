@@ -11,8 +11,8 @@
   --err: #ff8f7e;                    
   --blend: #e3e4d7;                  
   --pad: clamp(1.25rem, 4vw, 3.5rem);
-  --fh: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
-  --fs: 'Instrument Serif', Georgia, serif;
+  --fh:"Marcellus", "Times New Roman", serif;
+  --fs: "Libre Baskerville", Georgia, serif;
   --fb: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ease: cubic-bezier(.77, 0, .18, 1);
 }
@@ -425,7 +425,7 @@ html.lenis body {
 .ftr-word {
   margin: 3rem 0 1rem;
   text-align: center;
-  font: 500 clamp(3.4rem, 21vw, 26rem)/.8 var(--fh);
+  font: 500 clamp(2rem, 10vw, 22rem)/.8 var(--fh);
   letter-spacing: -.04em;
   white-space: nowrap;
   color: var(--ink);

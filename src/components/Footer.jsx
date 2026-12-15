@@ -19,16 +19,18 @@ export default function Footer() {
         <p className="ftr-tag">{site.tagline}</p>
         <div className="ftr-cols">
           <div><h4>Contact</h4><a className="ul-link" href={`mailto:${site.email}`}>{site.email}</a><p>{site.phone}</p></div>
-          <div><h4>Studio</h4><p>{site.address.map((l, i) => <Fragment key={i}>{i > 0 && <br />}{l}</Fragment>)}</p></div>
-          <div><h4>Index</h4><Link className="ul-link" to="/project">Projects</Link><Link className="ul-link" to="/studio">Studio</Link><Link className="ul-link" to="/contact">Contact</Link></div>
+          <div><h4>Location</h4><p>{site.address.map((l, i) => <Fragment key={i}>{i > 0 && <br />}{l}</Fragment>)}</p></div>
+          <div><h4>Index</h4><Link className="ul-link" to="/project">Projects</Link><Link className="ul-link" to="/studio">About</Link><Link className="ul-link" to="/contact">Contact</Link></div>
           <div><h4>Elsewhere</h4>
             <a className="ul-link" href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
-            <a className="ul-link" href={site.instagram} target="_blank" rel="noopener noreferrer">Linkedin</a>
+            <a className="ul-link" href={site.linkedin} target="_blank" rel="noopener noreferrer">Linkedin</a>
           </div>
         </div>
       </div>
       <div className="ftr-word" aria-hidden="true">{[...site.name].map((ch, k) => <i key={k}>{ch}</i>)}</div>
-      <div className="ftr-bot"><span>© {new Date().getFullYear()} {site.name} Marketing Agency</span></div>
+      <div className="ftr-bot"><span>© {new Date().getFullYear()} {site.name}</span>
+        <span>Made by ❤️ with Farman</span>
+      </div>
     </footer>
   )
 }

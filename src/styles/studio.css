@@ -64,7 +64,7 @@
 
 .tm strong {
     font: 500 clamp(1.6rem, 3.2vw, 3rem) var(--fh);
-    letter-spacing: -.05em;
+    letter-spacing: -.02em;
 }
 
 .tm span {

@@ -11,6 +11,6 @@ export default function Logo({ item }) {
     ? <img key={cur.src} className={cur.mode} src={cur.src} alt={item.name} loading="lazy" decoding="async" onError={() => setN(n + 1)} />
     : <span className="lg-t">{item.name}</span>
   return item.to
-    ? <Link className="lg-logo" to={item.to} title={item.name} data-cursor="View">{inner}</Link>
+    ? <Link className="lg-logo"  title={item.name} >{inner}</Link>
     : <span className="lg-logo" title={item.name}>{inner}</span>
 }

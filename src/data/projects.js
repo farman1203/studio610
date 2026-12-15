@@ -42,7 +42,7 @@ export const projects = [
   },
   {
     slug: 'kulcha-lal-parantha-das', cat: 'Food & Beverage', title: 'Kulcha Lal Parantha Das', type: 'Restaurant shoots & content', year: '2026', place: '',
-    cover: 'klpd-3', logo:"klpd.jpg", pos: '50% 50%',
+    cover: 'klpd-cover', logo:"klpd-logo", pos: '50% 50%',
     instagram: 'https://www.instagram.com/kulchalalparanthadas/',
     gallery: ['klpd-1', 'klpd-2', 'klpd-3'],
     intro: 'Shoot-day coverage and food content for a parantha and kulcha restaurant brand.',
@@ -55,7 +55,7 @@ export const projects = [
   },
   {
     slug: 'nandos-india', cat: 'Food & Beverage', title: 'Nando’s India', type: 'Restaurant shoot', year: '2026', place: '',
-    cover: 'nandos-1', pos: '50% 50%',
+    cover: 'nandos-1', logo: 'nandos-logo', pos: '50% 50%',
     instagram: 'https://www.instagram.com/nandos.ind/',
     gallery: ['nandos-logo', 'nandos-2', 'nandos-3'],
     intro: 'An on-location content shoot for Nando’s India, the flame-grilled peri-peri chicken restaurant.',
@@ -75,15 +75,15 @@ export const projects = [
     sticker: 'bushra_logo.jpg',
   },
   {
-    slug: 'MY Tailors', cat: 'Clothing', title: 'MY Tailors',
+    slug: 'MY Tailors', cat: 'Lifestyle', title: 'MY Tailors',
     sticker: 'mytailor_logo.jpg',
   },
   {
-    slug: 'House Of Namah', cat: 'Clothing', title: 'House Of Namah',
+    slug: 'House Of Namah', cat: 'Lifestyle', title: 'House Of Namah',
     sticker: 'houseofn_logo.jpg',
   },
   {
-    slug: '⁠Juicebro', cat: 'Clothing', title: '⁠Juicebro',
+    slug: '⁠Juicebro', cat: 'Lifestyle', title: '⁠Juicebro',
     sticker: 'juicebro.jpg',
   },
   {
@@ -133,5 +133,9 @@ export const projects = [
    {
     slug: 'Iqbal Hotel⁠', cat: 'Food & Beverage', title: 'Iqbal Hotel⁠',
     sticker: 'iqbal.jpg',
+  },
+   {
+    slug: 'awshad', cat: 'Health & wellness', title: 'awshad',
+    sticker: 'awshad.jpg',
   },
 ]
