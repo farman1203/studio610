@@ -33,8 +33,10 @@ export default function Studio() {
         <Split text="Marketing with impact." as="h1" className="pg-h" />
       </section>
 
-      <section className="st-hero wipe" data-zoom><Img {...pic('other-studiologo')}  pos="50% 50%" eager /></section>
-
+      <section className="st-hero wipe" style={{ height: 'auto', background: 'var(--bg)' }}>
+        <Img {...pic('other-studiologo')} eager style={{ position: 'static', width: '100%', height: 'auto', maxHeight: 'min(85svh, 880px)', objectFit: 'contain' }} />
+      </section>
+      
       <section className="st-intro wrap">
         <ScrubText as="h2" parts={intro} className="stmt-t" />
       </section>
@@ -50,7 +52,7 @@ export default function Studio() {
         </ul>
         <p className="rv st-join">Want to join the team? <a className="ul-link" href={`mailto:${site.email}`}>{site.email}</a></p>
       </section>
-      
+
       <section className="st-time wrap">
         <Split text="How we work" />
         <ol>{steps.map(([n, t, d]) => <li className="rv" key={n}><b>{n}</b><div><h3>{t}</h3><p>{d}</p></div></li>)}</ol>

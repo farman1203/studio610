@@ -7,7 +7,7 @@ export const site = {
   email: 'studio610.co@gmail.com',
   phone: '+91 98255 00943',
   instagram: 'https://www.instagram.com/studio610_company',
-  linkedin: 'https://linkedin.com/companysstudio-610',
+  linkedin: 'https://www.linkedin.com/company/sstudio-610/',
   address: ['Ahmedabad, India'],
-  year: 2026,
+  year: 2025,
 }

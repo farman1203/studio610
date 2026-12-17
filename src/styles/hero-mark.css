@@ -1,0 +1,221 @@
+
+.h2 {
+  position: relative;
+  height: 100svh;
+  min-height: 620px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.h2-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* soft spotlight that follows the mouse */
+.h2-glow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  width: clamp(320px, 30vw, 560px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--ink) 20%, transparent), transparent 72%);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.h2-content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: clamp(1.1rem, 3vh, 2rem);
+  margin-top: -2vh;
+  padding-inline: var(--pad);
+  text-align: center;
+}
+
+/* the mark: "61" + a sun in place of the zero */
+.h2-mark {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  font: 500 clamp(5rem, 14vw, 11.5rem)/1 var(--fs);
+  font-variant-numeric: lining-nums;
+  color: var(--ink);
+}
+
+.h2-ch {
+  display: inline-block; /* no mask here, so the letters share one baseline with the sun's slot */
+}
+
+/* the slot of the sun. It is only a measuring box; the visible disc is the <i> inside it */
+.h2-zero {
+  position: relative;
+  display: block;
+  flex: none;
+  width: .66em;
+  height: .66em;
+  margin-left: .05em;
+}
+
+.h2-zero i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+/* logo image version (MARK_IMAGE in Home.jsx) */
+.h2-logo {
+  position: relative;
+  display: block;
+  width: clamp(180px, 24vw, 340px);
+  font-size: 1rem;
+}
+
+.h2-zero-pos {
+  position: absolute;
+  aspect-ratio: 1;
+  height: auto;
+  margin: 0;
+  transform: translate(-50%, -50%);
+}
+
+/* wordmark under the mark */
+.h2-name {
+  display: grid;
+  gap: .55em;
+  font: 400 clamp(1rem, 1.9vw, 1.7rem)/1.2 var(--fb);
+  letter-spacing: .36em;
+  text-transform: uppercase;
+  padding-left: .36em;
+}
+
+.h2-name small {
+  font-size: .62em;
+  letter-spacing: .52em;
+  padding-left: .52em;
+  color: var(--mut);
+}
+
+/* pill button */
+.h2-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: .5rem .5rem .5rem 1.7rem;
+  min-height: 44px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--ink), color-mix(in srgb, var(--ink) 76%, var(--bg)));
+  color: var(--bg);
+  font: 500 .76rem var(--fb);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  transition: filter .4s;
+}
+
+.h2-btn i {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--ink);
+  transition: transform .5s var(--ease);
+}
+
+.h2-btn:hover {
+  filter: brightness(1.08);
+}
+
+.h2-btn:hover i {
+  transform: translate(2px, -2px) rotate(8deg);
+}
+
+/* "scroll" hint */
+.h2-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1.2rem, 4vh, 2.4rem);
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: .6rem;
+  transform: translateX(-50%);
+  font: 500 .66rem var(--fb);
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--mut);
+}
+
+.h2-scroll i {
+  width: 1px;
+  height: 46px;
+  background: linear-gradient(var(--ink), transparent);
+  transform-origin: top;
+  animation: h2-line 2.2s var(--ease) infinite;
+}
+
+@keyframes h2-line {
+  0% { transform: scaleY(0); opacity: 1; }
+  55% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+
+/* the growing sun: a full-size sand layer, clipped to a circle by the script */
+.h2-sun {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* fades the sand back into the page colour at the end of the scroll */
+.h2-wash {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: var(--bg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* text for search engines and screen readers only */
+.h2-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .h2-name {
+    letter-spacing: .28em;
+    padding-left: .28em;
+  }
+
+  .h2-btn {
+    padding-left: 1.3rem;
+    font-size: .7rem;
+    letter-spacing: .16em;
+  }
+}
+
+@media (hover: none) {
+  .h2-glow {
+    display: none;
+  }
+}

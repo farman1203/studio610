@@ -1,5 +1,4 @@
-// HOME PAGE — every section lives in this one file (styles: ../styles/home.css)
-import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { gsap, ScrollTrigger, getLenis, reduceMotion } from '../lib/scroll'
 import { useReveals } from '../lib/reveal'
@@ -14,144 +13,101 @@ import Logo from '../components/Logo'
 import { marqueeRows, LIGHT_LOGOS } from '../data/logoItems'
 import { site } from '../data/site'
 import '../styles/home.css'
-import '../styles/hero-video.css'
+import '../styles/hero-mark.css'
 
 const pad = n => String(n).padStart(2, '0')
-// Flip to true to bring the Three.js scenes back (hero + CTA).
+// Flip to true to bring the Three.js scenes back (CTA).
 const SHOW_3D = false
 
-/* ═════════ 1. HERO — a small video grows from the centre to fill the screen, then the headline rises ═════════ */
-// Two renditions of the same reel (files in /public/video): landscape for laptops/desktops, portrait for phones.
-// Posters (first frame) show instantly while the video loads, and stay if motion is reduced or data-saver is on.
-const VIDEO = {
-  land: { src: '/video/reel-portrait.mp4', poster: '/video/reel-landscape-poster.jpg' },
-  port: { src: '/video/reel-portrait.mp4', poster: '/video/reel-portrait-poster.jpg' },
-}
-const PORTRAIT_QUERY = '(max-aspect-ratio: 1/1)'
-
-// true while the screen is taller than it is wide (phones, tablets held upright); follows rotation/resizing
-function useIsPortrait() {
-  const [portrait, setPortrait] = useState(() => typeof window !== 'undefined' && window.matchMedia(PORTRAIT_QUERY).matches)
-  useEffect(() => {
-    const mq = window.matchMedia(PORTRAIT_QUERY)
-    const on = () => setPortrait(mq.matches)
-    on()
-    mq.addEventListener('change', on)
-    return () => mq.removeEventListener('change', on)
-  }, [])
-  return portrait
-}
-
-function HeroVideo({ portrait }) {
-  const ref = useRef(null)
-  const { src, poster } = portrait ? VIDEO.port : VIDEO.land
-  // no autoplay when the visitor prefers reduced motion or has data-saver on: they just see the poster
-  const still = reduceMotion() || !!(navigator.connection && navigator.connection.saveData)
-
-  useEffect(() => {
-    const v = ref.current
-    if (!v) return
-    // React does not reliably set the muted *attribute*; browsers only autoplay if the video is really muted
-    v.muted = true
-    v.defaultMuted = true
-    v.playsInline = true
-    if (still) { v.pause(); return }
-
-    let visible = true
-    const play = () => {
-      if (!visible || document.hidden) return
-      const p = v.play()
-      if (p && p.catch) p.catch(() => { }) // blocked (e.g. iOS Low Power Mode) → retried on first touch below
-    }
-    const onEnded = () => { v.currentTime = 0; play() } // safety net: some browsers stop at the end even with `loop`
-    const onVisibility = () => (document.hidden ? v.pause() : play())
-    // pause when scrolled out of view → saves battery and data, restarts when you come back
-    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) play(); else v.pause() }, { threshold: 0.05 })
-    io.observe(v)
-    v.addEventListener('ended', onEnded)
-    v.addEventListener('canplay', play)
-    document.addEventListener('visibilitychange', onVisibility)
-    window.addEventListener('touchstart', play, { once: true, passive: true })
-    window.addEventListener('pointerdown', play, { once: true })
-    play()
-    return () => {
-      io.disconnect()
-      v.removeEventListener('ended', onEnded)
-      v.removeEventListener('canplay', play)
-      document.removeEventListener('visibilitychange', onVisibility)
-      window.removeEventListener('touchstart', play)
-      window.removeEventListener('pointerdown', play)
-    }
-  }, [src, still])
-
-  return (
-    <video
-      ref={ref}
-      className="hero-video"
-      src={src}
-      poster={poster}
-      autoPlay={!still}
-      loop={!still}
-      muted
-      playsInline
-      preload="auto"
-      disablePictureInPicture
-      aria-hidden="true"
-      tabIndex={-1}
-    />
-  )
-}
-
-const heroLines = [['Marketing', 'that'], ['makes', 'an', 'impact.']]
-let introPlayed = false // first page load starts straight away; coming back to Home later waits for the page wipe
+/* ═════════ 1. HERO — the sun in the logo grows until it fills the screen ═════════ */
+// The mark is "61" with a sun in place of the zero. Scrolling pins the hero: the logo dims, the sun grows until it fills
+// the screen, then melts into the page colour. Scrolling back up plays it in reverse. Styles: ../styles/hero-sun.css
+//
+// Want your logo PICTURE instead of the typed "610"? Put its key here, e.g. 'other-studiologo', and move the sun with MARK_SUN.
+const MARK_IMAGE = 'other-studiologo'
+const MARK_SUN = { x: 0.60, y: 0.65, d: 0.20 } // sun position on the logo picture: x, y = fraction of its width / height, d = size
+let introPlayed = false // first load starts straight away; coming back to Home later waits for the page wipe
 
 function Hero() {
   const ref = useRef(null)
-  const portrait = useIsPortrait()
+  const glow = useRef(null)
+
   useLayoutEffect(() => {
+    if (reduceMotion()) return // no animation: the static logo, button and hint are shown
+    const root = ref.current
+    const stage = root.querySelector('.h2-stage')
+    const zero = root.querySelector('.h2-zero') // the slot of the sun inside the logo
+    const disc = zero.querySelector('i')        // the visible disc inside that slot
+    const sun = root.querySelector('.h2-sun')   // full-size sand layer, clipped to a circle
+
+    // where the sun is, measured on the stage (px). Transforms of the disc do not change the slot, so this stays exact.
+    const geo = () => {
+      const s = stage.getBoundingClientRect(), z = zero.getBoundingClientRect()
+      return { W: s.width, H: s.height, d: z.width, cx: z.left - s.left + z.width / 2, cy: z.top - s.top + z.height / 2 }
+    }
+    const rest = () => { const g = geo(); return `circle(${g.d / 2}px at ${g.cx}px ${g.cy}px)` }
+    const full = () => { const g = geo(); return `circle(${Math.hypot(g.W / 2, g.H / 2) * 1.03}px at ${g.W / 2}px ${g.H / 2}px)` }
+
+    let off = false
     const ctx = gsap.context(() => {
-      const box = ref.current.querySelector('.hero-box')
-      if (reduceMotion()) return
-      const W = ref.current.offsetWidth, H = ref.current.offsetHeight
-      const sw = Math.max(W * 0.26, 170) // size of the small video at the start
-      const delay = introPlayed ? 0.6 : 0.25
+      gsap.set(sun, { clipPath: rest })
+
+      // intro: letters rise, the sun pops in, the wordmark and button fade up
+      const letters = root.querySelectorAll('.h2-mark .h2-ch')
+      const intro = gsap.timeline({ delay: introPlayed ? 0.3 : 0.25, defaults: { ease: 'power4.out' } })
       introPlayed = true
-      gsap.timeline({ delay, defaults: { ease: 'power4.out' } })
-        .fromTo(box, { width: sw, height: sw / 1.75 }, { width: W, height: H, duration: 2, ease: 'power3.inOut', onComplete: () => gsap.set(box, { width: '100%', height: '100%' }) }, 0)
-        .from('.hero-veil', { opacity: 0, duration: 1.2, ease: 'power1.out' }, 0.2)
-        .from('.hero h1 .wi', { yPercent: 120, rotate: 4, duration: 1.3, stagger: 0.09 }, 1.6)
-        .from('.hero-sub > *', { y: 30, opacity: 0, duration: 1, stagger: 0.12 }, 2.1)
-      // scroll: video drifts slower than the page, copy lifts and fades
-      gsap.to('.hero-bg', { yPercent: 9, ease: 'none', scrollTrigger: { trigger: ref.current, start: 'top top', end: 'bottom top', scrub: true } })
-      gsap.to('.hero-copy', { yPercent: -16, opacity: 0, ease: 'none', scrollTrigger: { trigger: ref.current, start: 'top top', end: '75% top', scrub: true } })
-    }, ref)
-    return () => ctx.revert()
+      if (letters.length) intro.from(letters, { yPercent: 45, opacity: 0, duration: 1.2, stagger: 0.1 }, 0)
+      else intro.from('.h2-logo', { opacity: 0, y: 30, duration: 1.2 }, 0)
+      intro
+        .from(disc, { scale: 0, duration: 1.1, ease: 'back.out(1.8)' }, 0.35)
+        .from('.h2-name > *', { y: 24, opacity: 0, duration: 1, stagger: 0.12 }, 0.7)
+        .from('.h2-btn', { y: 24, opacity: 0, duration: 1 }, 1)
+        .from('.h2-scroll > span', { opacity: 0, duration: 1 }, 1.4)
+
+      // scroll: pinned. Logo dims → the sun grows from its place in the logo to the whole screen → sand melts into the page colour
+      gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: { trigger: root, start: 'top top', end: '+=120%', pin: true, anticipatePin: 1, scrub: 0.6, invalidateOnRefresh: true },
+      })
+        .to('.h2-content', { opacity: 0.14, duration: 0.3 }, 0)
+        .to('.h2-scroll', { opacity: 0, duration: 0.1 }, 0)
+        .set(disc, { opacity: 0 }, 0.001)  // swap the small disc for the growing layer (same place, same size)
+        .set(sun, { opacity: 1 }, 0.001)
+        .fromTo(sun, { clipPath: rest }, { clipPath: full, ease: 'power2.in', duration: 0.72 }, 0.001)
+        .to('.h2-wash', { opacity: 1, ease: 'power1.inOut', duration: 0.26 }, 0.74)
+    }, root)
+
+    // fonts change the size of the mark → measure again once they are loaded
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!off) ScrollTrigger.refresh() })
+    return () => { off = true; ctx.revert() }
   }, [])
+
   return (
-    <section className="hero" ref={ref}>
-      <div className="hero-frame">
-        <div className="hero-box">
-          <div className="hero-bg"><HeroVideo key={portrait ? 'p' : 'l'} portrait={portrait} /></div>
-          <div className="hero-veil" />
+    <section className="h2" ref={ref}>
+      <div className="h2-stage">
+        <div className="h2-glow" ref={glow} aria-hidden="true" />
+        <div className="h2-content">
+          <h1 className="h2-mark" aria-label={`${site.name} Company`}>
+            {MARK_IMAGE ? (
+              <span className="h2-logo" aria-hidden="true">
+                <Img {...pic(MARK_IMAGE, '')} eager style={{ position: 'static', width: '100%', height: 'auto', objectFit: 'contain' }} />
+                <span className="h2-zero h2-zero-pos" style={{ left: `${MARK_SUN.x * 100}%`, top: `${MARK_SUN.y * 100}%`, width: `${MARK_SUN.d * 75}%` }}><i /></span>
+              </span>
+            ) : (
+              <>
+                <span className="h2-ch" aria-hidden="true">6</span>
+                <span className="h2-ch" aria-hidden="true">1</span>
+                <span className="h2-zero" aria-hidden="true"><i /></span>
+              </>
+            )}
+          </h1>
+          <p className="h2-sr">{site.description}</p>
+          <p className="h2-name" aria-hidden="true"><span>{site.name}</span></p>
+          <Link className="h2-btn" to="/contact" data-cursor="Go"><span>We’re ready when you are</span><i><Arrow size={14} /></i></Link>
         </div>
-      </div>
-      {SHOW_3D && <div className="hero-3d"><Scene3D variant="city" /></div>}
-      <div className="hero-copy">
-        <h1 aria-label="Marketing that makes an impact.">
-          {heroLines.map((line, li) => (
-            <span className="line" key={li} aria-hidden="true">
-              {line.map(w => (
-                <Fragment key={w}>
-                  <span className="w"><span className={`wi ${w === 'impact.' ? 'serif' : ''}`}>{w}</span></span>{' '}
-                </Fragment>
-              ))}
-            </span>
-          ))}
-        </h1>
-        <div className="hero-sub">
-          <p>{site.description}</p>
-          <Link className="ul-link" to="/project">See our work <Arrow /></Link>
-        </div>
+        <div className="h2-scroll" aria-hidden="true"><span>Scroll</span><i /></div>
+        <div className="h2-sun" aria-hidden="true" />
+        <div className="h2-wash" aria-hidden="true" />
       </div>
     </section>
   )

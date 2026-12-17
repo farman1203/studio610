@@ -671,7 +671,7 @@
   .li1,
   .li2 {
     width: 72vw;
-    height: 48vh;
+    height: 10vh;
     margin-top: 0;
     scroll-snap-align: start;
   }
