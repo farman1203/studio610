@@ -8,6 +8,7 @@ import Arrow from '../components/Arrow'
 import { site } from '../data/site'
 import '../styles/contact.css'
 
+
 const init = {
   name: '',
   email: '',
@@ -144,7 +145,7 @@ export default function Contact() {
           </div>
 
           <div>
-            <h4>Studio</h4>
+            <h4>Location</h4>
             <p>
               {site.address.map((l, i) => <Fragment key={i}>{i > 0 && <br />}{l}</Fragment>)}
             </p>
@@ -152,7 +153,7 @@ export default function Contact() {
 
           <div>
             <h4>Instagram</h4>
-            <a className="ul-link" href={site.instagram} target="_blank" rel="noopener noreferrer">@studio610.co</a>
+            <a className="ul-link" href={site.instagram} target="_blank" rel="noopener noreferrer">@studio610_company</a>
           </div>
 
           <p className="note">

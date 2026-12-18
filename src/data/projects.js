@@ -119,7 +119,7 @@ export const projects = [
     sticker: 'eatgujarat.jpg',
   },
   {
-    slug: '⁠⁠The Qualia Udaipur', cat: 'Lifestyle', title: '⁠The Qualia Udaipur',
+    slug: '⁠⁠The Qualia Udaipur', cat: 'Hospitality', title: '⁠The Qualia Udaipur',
     sticker: 'qualiya.jpg',
   },
    {

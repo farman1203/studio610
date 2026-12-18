@@ -135,8 +135,9 @@ const groups = [
     label: 'Services', items: [
       { t: 'Digital marketing', d: 'Strategic campaigns that drive traffic, engagement and growth.', img: 'other-digital' },
       { t: 'Performance marketing', d: 'Data-driven advertising that delivers real results.', img: 'other-performace' },
-      { t: 'Influencer marketing', d: 'The right creators and partnerships to put your brand in front of the right audience.', img: 'other-social_media' },
+      { t: 'Influencer marketing', d: 'The right creators and partnerships to put your brand in front of the right audience.', img: 'other-influencer' },
       { t: 'Website & SEO', d: 'Optimised websites and SEO strategies that increase visibility and leads.', img: 'other-website' },
+      { t: 'Social media marketing', d: 'Content and community management that builds an engaged audience across social platforms.', img: 'other-social_media' },
     ]
   },
 ]
@@ -265,7 +266,7 @@ function Process() {
 }
 
 /* ═════════ 6. STATS — "Since 2026" ═════════ */
-const stats = [[26, '', 'Brands we have worked with'], [26, '', 'Services under one roof'], [25, '', 'Content formats we produce']]
+const stats = [[26, '', 'Brands we have worked with'], [5, '', 'Services under one roof'], [25, '', 'Content formats we produce']]
 
 function Stats() {
   return (

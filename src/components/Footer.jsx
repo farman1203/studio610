@@ -29,7 +29,6 @@ export default function Footer() {
       </div>
       <div className="ftr-word" aria-hidden="true">{[...site.name].map((ch, k) => <i key={k}>{ch}</i>)}</div>
       <div className="ftr-bot"><span>© {new Date().getFullYear()} {site.name}</span>
-        <span>Made by ❤️ with Farman</span>
       </div>
     </footer>
   )

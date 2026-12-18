@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { gsap, ScrollTrigger, getLenis } from '../lib/scroll'
 import { site } from '../data/site'
+import { pic } from '../lib/images'
 
 const links = [['Project', '/project'], ['About', '/studio'], ['Contact', '/contact']]
 
@@ -38,9 +39,9 @@ export default function Header() {
   return (
     <>
       <header className="hdr" ref={bar}>
-        <Link to="/" className="hdr-logo" aria-label={`${site.name} home`}>
-          <strong>{site.name}</strong>
-        </Link>
+          <Link to="/" className="hdr-logo" aria-label={`${site.name} home`}>
+            <img {...pic('other-studiologo', '')} />
+          </Link>
         <span className="hdr-tag"></span>
         <nav className="hdr-nav" aria-label="Primary">
           {links.map(([t, to]) => <NavLink key={to} to={to} className={({ isActive }) => `ul-link ${isActive ? 'active' : ''}`}>{t}</NavLink>)}

@@ -300,7 +300,6 @@ html.lenis body {
   align-items: start;
   padding: 1.25rem var(--pad);
   color: var(--blend);
-  mix-blend-mode: difference;
   transition: transform .7s var(--ease);
 }
 
@@ -309,13 +308,16 @@ html.lenis body {
 }
 
 .hdr-logo {
-  justify-self: start;
-  line-height: 1.1;
+  display: inline-flex;
+  align-items: center;
+ 
 }
 
-.hdr-logo strong {
-  font: 500 1.4rem var(--fh);
-  letter-spacing: -.05em;
+.hdr-logo img {
+  height: 60px;  
+  width: 60px;
+  display: block;
+   border-radius: 50%;
 }
 
 .hdr-tag {
@@ -425,7 +427,7 @@ html.lenis body {
 .ftr-word {
   margin: 3rem 0 1rem;
   text-align: center;
-  font: 500 clamp(2rem, 10vw, 22rem)/.8 var(--fh);
+  font: 500 clamp(2rem, 10vw, 22rem)/.8 var(--fs);
   letter-spacing: -.04em;
   white-space: nowrap;
   color: var(--ink);
