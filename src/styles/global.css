@@ -1,17 +1,19 @@
 :root {
   color-scheme: dark;
-  --bg: #0a1a2f;                      /* page background */
-  --ink: #fdf8e9;                     /* text */
-  --mut: rgba(217, 201, 168, .68);    
-  --line: rgba(217, 201, 168, .18); 
+  --bg: #0a1a2f;
+  /* page background */
+  --ink: #fdf8e9;
+  /* text */
+  --mut: rgba(217, 201, 168, .68);
+  --line: rgba(217, 201, 168, .18);
   --line-strong: rgba(217, 201, 168, .4);
-  --ac: #d6d2d1;                   
-  --box: #13293f;                    
-  --deep: #040f19;                  
-  --err: #ff8f7e;                    
-  --blend: #e3e4d7;                  
+  --ac: #d6d2d1;
+  --box: #13293f;
+  --deep: #040f19;
+  --err: #ff8f7e;
+  --blend: #e3e4d7;
   --pad: clamp(1.25rem, 4vw, 3.5rem);
-  --fh:"Marcellus", "Times New Roman", serif;
+  --fh: "Marcellus", "Times New Roman", serif;
   --fs: "Libre Baskerville", Georgia, serif;
   --fb: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ease: cubic-bezier(.77, 0, .18, 1);
@@ -310,14 +312,14 @@ html.lenis body {
 .hdr-logo {
   display: inline-flex;
   align-items: center;
- 
+
 }
 
 .hdr-logo img {
-  height: 60px;  
-  width: 60px;
+  height: 100px;
+  width: 100px;
   display: block;
-   border-radius: 50%;
+  border-radius: 50%;
 }
 
 .hdr-tag {
@@ -380,22 +382,31 @@ html.lenis body {
 
 .ftr-top {
   display: grid;
-  grid-template-columns: 1.2fr 2fr;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr);
   gap: 3rem;
   max-width: 1700px;
   margin-inline: auto;
+}
+
+.ftr-top>* {
+  min-width: 0;
 }
 
 .ftr-tag {
   font: 500 clamp(1.8rem, 3.4vw, 3.2rem)/1.1 var(--fh);
   letter-spacing: -.04em;
   max-width: 14em;
+  overflow-wrap: break-word;
 }
 
 .ftr-cols {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 2rem;
+}
+
+.ftr-cols>* {
+  min-width: 0;
 }
 
 .ftr h4 {
@@ -409,12 +420,15 @@ html.lenis body {
 .ftr .ul-link {
   display: flex;
   width: fit-content;
+  max-width: 100%;
   margin-bottom: .5rem;
+  overflow-wrap: anywhere;
 }
 
 .ftr p {
   color: var(--ink);
   margin-bottom: .4rem;
+  overflow-wrap: anywhere;
 }
 
 .ftr-soft {
@@ -422,12 +436,13 @@ html.lenis body {
   color: var(--mut);
   font-size: .9rem;
   margin-bottom: .4rem;
+  overflow-wrap: anywhere;
 }
 
 .ftr-word {
   margin: 3rem 0 1rem;
   text-align: center;
-  font: 500 clamp(2rem, 10vw, 22rem)/.8 var(--fs);
+  font: 500 clamp(1.6rem, 10vw, 22rem)/.8 var(--fs);
   letter-spacing: -.04em;
   white-space: nowrap;
   color: var(--ink);
@@ -442,7 +457,7 @@ html.lenis body {
 .ftr-bot {
   display: flex;
   justify-content: space-between;
-  gap: 1rem;
+  gap: .5rem 1rem;
   flex-wrap: wrap;
   color: var(--mut);
   font-size: .85rem;
@@ -568,6 +583,53 @@ html.lenis body {
     display: none;
   }
 }
+@media (max-width: 1100px) {
+  .ftr-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .ftr-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 2rem;
+  }
+}
+
+@media (max-width: 800px) {
+  .hdr {
+    grid-template-columns: 1fr auto;
+  }
+
+  .hdr-tag,
+  .hdr-nav {
+    display: none;
+  }
+
+  .hdr-btn {
+    display: block;
+  }
+}
+
+@media (max-width: 560px) {
+  .ftr {
+    padding-top: 3.5rem;
+  }
+
+  .ftr-cols {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .ftr-word {
+    font-size: 8.6vw;
+    margin: 2rem 0 1rem;
+  }
+
+  .ftr-bot {
+    flex-direction: column;
+  }
+}
+
 
 @media (prefers-reduced-motion: reduce) {
 

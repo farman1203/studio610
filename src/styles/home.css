@@ -91,13 +91,13 @@
 
 /* statement */
 .stmt {
-  padding-block: clamp(6rem, 14vw, 12rem);
+  padding-block: clamp(3rem, 5vw, 5rem);
 }
 
 .stmt-t {
   font-size: clamp(2rem, 5.4vw, 5.6rem);
   line-height: 1.1;
-  letter-spacing: -.045em;
+  letter-spacing: -.040em;
   max-width: 22em;
   margin-bottom: 3rem;
 }
@@ -130,7 +130,7 @@
 .svc-head h2 {
   font-size: clamp(2.4rem, 6.5vw, 6.5rem);
   line-height: .95;
-  letter-spacing: -.055em;
+  letter-spacing: -.040em;
 }
 
 .sg {
@@ -216,8 +216,11 @@
   position: absolute;
   inset: 0;
   clip-path: inset(100% 0 0 0);
-  transition: clip-path 1s var(--ease);
+  transition: clip-path 1s var(--ease); 
 }
+.sg-img img{
+  object-fit: cover;
+} 
 
 .sg-img.on {
   clip-path: inset(0);
@@ -503,9 +506,9 @@
   font-variant-numeric: tabular-nums;
   margin-top: .5rem;
 }
-
+/* 
 /* life gallery (pinned, horizontal) */
-.life {
+/* .life {
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -562,12 +565,12 @@
 
 .li2 {
   width: clamp(200px, 20vw, 360px);
-}
+} */ 
 
 /* cta */
 .cta {
   position: relative;
-  min-height: 100svh;
+  min-height: auto;
   display: grid;
   align-items: end;
   color: var(--ink);
@@ -633,10 +636,9 @@
     gap: 1rem;
   }
 
-  .sg-media {
-    max-height: 60vh;
-    justify-self: stretch;
-  }
+ .sg-img img {
+  object-fit: cover;
+}
 
   .pf-b {
     margin-top: 0;

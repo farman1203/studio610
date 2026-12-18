@@ -141,9 +141,6 @@ const groups = [
     ]
   },
 ]
-
-// Desktop: the group pins to the screen and scrolling steps through its services one by one (01 → 02 → 03 → 04).
-// Clicking a service scrolls to its step. Mobile / tablet: plain tap-to-open accordion.
 function Group({ label, items }) {
   const [a, setA] = useState(0)
   const root = useRef(null)
@@ -152,14 +149,22 @@ function Group({ label, items }) {
 
   useLayoutEffect(() => {
     const mm = gsap.matchMedia()
-    mm.add('(min-width: 901px)', () => {
+    const make = (start, perStep) => {
       st.current = ScrollTrigger.create({
-        trigger: root.current, start: 'top 72px', end: () => '+=' + Math.round(N * window.innerHeight * 0.55),
-        pin: true, invalidateOnRefresh: true,
+        trigger: root.current,
+        start,
+        end: () => '+=' + Math.round(N * window.innerHeight * perStep),
+        pin: true,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
         onUpdate: self => setA(Math.min(N - 1, Math.floor(self.progress * N))),
       })
       return () => { st.current = null }
-    })
+    }
+    // desktop
+    mm.add('(min-width: 901px)', () => make('top 72px', 0.55))
+    // tablet + mobile: same scroll-stepping, shorter distance per step
+    mm.add('(max-width: 900px)', () => make('top 16px', 0.4))
     return () => mm.revert()
   }, [N])
 
