@@ -27,7 +27,11 @@ export default function Footer() {
           </div>
         </div>
       </div>
-      <div className="ftr-word" aria-hidden="true">{[...site.name].map((ch, k) => <i key={k}>{ch}</i>)}</div>
+      <div className="ftr-word" aria-hidden="true">
+  {[...site.name.replace(/(\d)(Company)/, '$1 $2')].map((ch, k) => (
+    <i key={k}>{ch === ' ' ? '\u00A0' : ch}</i>
+  ))}
+</div>
       <div className="ftr-bot"><span>© {new Date().getFullYear()} {site.name}</span>
       </div>
     </footer>
