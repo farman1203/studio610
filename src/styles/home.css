@@ -472,13 +472,13 @@
 .stats-in {
   position: relative;
   z-index: 2;
-  padding-block: clamp(6rem, 12vw, 11rem);
+  padding-block: clamp(4rem, 10vw, 9rem);
 }
 
 .stats-h {
-  font-size: clamp(4rem, 15vw, 15rem);
-  line-height: .9;
-  letter-spacing: -.03em;
+  font-size: clamp(4rem, 9vw, 9rem);
+  line-height: .6;
+  letter-spacing: -.01em;
   margin-bottom: 1.5rem;
 }
 
@@ -490,7 +490,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 2rem;
-  margin-top: clamp(3rem, 6vw, 5rem);
+  margin-top: clamp(2rem, 5vw, 5rem);
   padding-top: 2rem;
   border-top: 1px solid var(--line-strong);
 }

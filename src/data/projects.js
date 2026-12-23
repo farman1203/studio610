@@ -138,4 +138,8 @@ export const projects = [
     slug: 'awshad', cat: 'Health & wellness', title: 'awshad',
     sticker: 'awshad.jpg',
   },
+   {
+    slug: 'Pablos Chicken', cat: 'Food & Beverage', title: 'Pablos chicken',
+    sticker: 'pablos.jpg',
+  },
 ]
